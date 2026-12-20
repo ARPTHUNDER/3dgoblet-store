@@ -24,7 +24,7 @@
   let catalog=null;
   async function loadCatalog(){
     if(catalog) return catalog;
-    const r=await fetch('/assets/data/products.json');
+    const r=await fetch('assets/data/products.json');
     catalog=await r.json();
     return catalog;
   }
@@ -95,9 +95,9 @@
         linesEl.innerHTML=cart.map((it,idx)=>{
           const p=list.find(x=>x.id===it.id)||{name:it.id,img:'',price:0};
           return `<div class="line">
-            <img src="/assets/img/${p.img}" alt="${p.name}">
+            <img src="assets/img/${p.img}" alt="${p.name}">
             <div>
-              <a href="/shop/${p.id}.html" style="font-weight:500">${p.name}</a>
+              <a href="p-${p.id}.html" style="font-weight:500">${p.name}</a>
               ${it.opt?`<div class="mono" style="margin-top:4px">${it.opt}</div>`:''}
               <div style="margin-top:8px;display:flex;align-items:center;gap:10px">
                 <div class="qty"><button data-line-q="-" data-i="${idx}">−</button><span>${it.qty}</span><button data-line-q="+" data-i="${idx}">+</button></div>
