@@ -33,20 +33,36 @@
     };
   }
 
+  let CATEGORIES = null;
+
   async function catalog(){
     if(CATALOG) return CATALOG;
     let list = null;
     if(window.DG){
       try{
-        const rows = await DG.publicSelect('products','select=*&active=eq.true&order=sort.asc');
-        if(Array.isArray(rows) && rows.length) list = rows.map(fromDb);
+        const [rows, cats, links] = await Promise.all([
+          DG.publicSelect('products','select=*&active=eq.true&order=sort.asc'),
+          DG.publicSelect('categories','select=*&active=eq.true&order=sort.asc').catch(()=>[]),
+          DG.publicSelect('product_categories','select=product_id,category_id').catch(()=>[])
+        ]);
+        if(Array.isArray(rows) && rows.length){
+          const byId = {};
+          (cats||[]).forEach(c=>{ byId[c.id] = c; });
+          CATEGORIES = (cats||[]).map(c=>c.name);
+          list = rows.map(p=>{
+            const item = fromDb(p);
+            const mine = (links||[]).filter(l=>l.product_id===p.id).map(l=>byId[l.category_id] && byId[l.category_id].name).filter(Boolean);
+            item.cats = mine.length ? mine : [p.category];
+            return item;
+          });
+        }
       }catch(e){ console.warn('live catalogue unavailable', e.message); }
     }
     if(!list){
       try{
         const r = await fetch('assets/data/products.json');
         const j = await r.json();
-        list = j.map(x=>({id:x.id, uuid:null, name:x.name, cat:x.cat, price:x.price, blurb:x.blurb, description:'', img:x.img, imageUrl:'assets/img/'+x.img, opts:x.opts||[], made:x.made||'Made to order'}));
+        list = j.map(x=>({id:x.id, uuid:null, name:x.name, cat:x.cat, price:x.price, blurb:x.blurb, description:'', img:x.img, imageUrl:'assets/img/'+x.img, opts:x.opts||[], made:x.made||'Made to order', cats:[x.cat]}));
       }catch(e){ list = []; }
     }
     CATALOG = list;
@@ -67,9 +83,10 @@
   if(grid){
     catalog().then(list=>{
       const catOf = el => el.dataset.cat;
-      const cardHtml = p => `<a class="card" href="p-${esc(p.id)}.html" data-card data-slug="${esc(p.id)}" data-cat="${esc(p.cat)}">
+      const catsOf = p => (p.cats && p.cats.length ? p.cats : [p.cat]);
+      const cardHtml = p => `<a class="card" href="p-${esc(p.id)}.html" data-card data-slug="${esc(p.id)}" data-cat="${esc(p.cat)}" data-cats="${esc(catsOf(p).join('|'))}">
         <div class="ph"><img src="${esc(imgSrc(p))}" alt="${esc(p.name)}" loading="lazy"></div>
-        <div class="cat">${esc(p.cat)}</div>
+        <div class="cat">${esc(catsOf(p).join(' · '))}</div>
         <h3>${esc(p.name)}</h3>
         <div class="price">${p.price?money(p.price):'<span class="ask">Price on request</span>'}</div>
       </a>`;
@@ -78,9 +95,10 @@
       const same = existing.length===listIds.length && existing.every((s,i)=>s===listIds[i]);
       if(!same) grid.innerHTML = list.map(cardHtml).join('');
       const chips = [...document.querySelectorAll('[data-filter]')];
-      const cats = ['All', ...new Set(list.map(p=>p.cat))];
+      const ordered = (CATEGORIES && CATEGORIES.length) ? CATEGORIES : [...new Set(list.flatMap(p=>p.cats||[p.cat]))];
+      const cats = ['All', ...ordered];
       const chipWrap = document.querySelector('[data-filters]');
-      if(chipWrap && chipWrap.children.length !== cats.length){
+      if(chipWrap && [...chipWrap.children].map(c=>c.dataset.filter).join('|') !== cats.join('|')){
         chipWrap.innerHTML = cats.map((c,i)=>`<button class="chip" data-filter="${esc(c)}" aria-pressed="${i===0}">${esc(c)}</button>`).join('');
         bindFilters();
       }
@@ -93,7 +111,8 @@
     const cat = active ? active.dataset.filter : 'All';
     let shown = 0;
     document.querySelectorAll('[data-card]').forEach(card=>{
-      const ok = cat==='All' || card.dataset.cat===cat;
+      const mine = (card.dataset.cats||card.dataset.cat||'').split('|');
+      const ok = cat==='All' || mine.includes(cat);
       card.style.display = ok?'':'none';
       if(ok) shown++;
     });
@@ -122,6 +141,8 @@
       const p = list.find(x=>x.id===slug);
       if(!p) return;
       const set = (sel,val)=>{ const el=pdp.querySelector(sel); if(el) el.innerHTML = val; };
+      const catsEl = pdp.querySelector('[data-f-cats]');
+      if(catsEl) catsEl.textContent = (p.cats && p.cats.length ? p.cats.join(' · ') : p.cat);
       set('[data-f-name]', esc(p.name));
       set('[data-f-price]', p.price?money(p.price):'<span class="mono" style="font-size:12px">Price on request</span>');
       set('[data-f-blurb]', esc(p.blurb));

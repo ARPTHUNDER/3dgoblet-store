@@ -5,7 +5,7 @@
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const dt = s => { if(!s) return ''; const d=new Date(s); return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'}) + ' ' + d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); };
   const view = () => $('#view');
-  let SETTINGS = null, PRODUCTS = [], PAGES = [];
+  let SETTINGS = null, PRODUCTS = [], PAGES = [], CATS = [], LINKS = [];
 
   function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2400); }
 
@@ -41,12 +41,13 @@
     document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on', b.dataset.tab===name));
   }
   function go(tab){
-    setTab(tab==='pages'||tab==='settings'||tab==='reports' ? 'more' : tab);
+    setTab((tab==='pages'||tab==='settings'||tab==='reports'||tab==='categories') ? 'more' : tab);
     if(tab==='home') return home();
     if(tab==='orders') return orders();
     if(tab==='products') return products();
     if(tab==='enquiries') return enquiries();
     if(tab==='more') return more();
+    if(tab==='categories') return categories();
     if(tab==='pages') return pages();
     if(tab==='settings') return settings();
     if(tab==='reports') return reports();
@@ -181,7 +182,14 @@
   async function products(){
     view().innerHTML = `<h1>Products</h1><p class="sub">Loading…</p>`;
     try{
-      PRODUCTS = await DG.select('products','select=*&order=sort.asc');
+      const [prods, cats, links] = await Promise.all([
+        DG.select('products','select=*&order=sort.asc'),
+        DG.select('categories','select=*&order=sort.asc').catch(()=>[]),
+        DG.select('product_categories','select=*').catch(()=>[])
+      ]);
+      PRODUCTS = prods; CATS = cats; LINKS = links;
+      const catName = cid => (CATS.find(c=>c.id===cid)||{}).name;
+      const catsFor = pid => LINKS.filter(l=>l.product_id===pid).map(l=>catName(l.category_id)).filter(Boolean);
       view().innerHTML = `
         <h1>Products</h1><p class="sub">${PRODUCTS.length} products · tap to edit</p>
         <button class="btn" id="new-product" style="width:100%;margin-bottom:14px">+ Add a product</button>
@@ -190,7 +198,7 @@
             ${p.images&&p.images[0]?`<img class="thumb" src="${esc(p.images[0].startsWith('http')?p.images[0]:p.images[0])}" alt="">`:''}
             <div style="flex:1">
               <div class="name">${esc(p.name)}</div>
-              <div class="meta">${esc(p.category)} · ${p.price!=null?money(p.price):'on request'}</div>
+              <div class="meta">${esc((catsFor(p.id).length?catsFor(p.id):[p.category]).join(' · '))} · ${p.price!=null?money(p.price):'on request'}</div>
               <div class="row"><span class="pill ${p.active?'paid':''}">${p.active?'live':'hidden'}</span></div>
             </div>
           </div>`).join('')}</div>`;
@@ -200,16 +208,17 @@
   }
 
   async function openProduct(id){
-    const p = id ? PRODUCTS.find(x=>x.id===id) : { name:'', slug:'', category:'Gifts', price:null, blurb:'', description:'', images:[], options:[], made:'Made to order · 2–3 days', made_to_order:true, active:true, sort:100 };
+    const p = id ? Object.assign({}, PRODUCTS.find(x=>x.id===id)) : { name:'', slug:'', category:'Gifts', price:null, blurb:'', description:'', images:[], options:[], made:'Made to order · 2–3 days', made_to_order:true, active:true, sort:100 };
+    p._cats = id ? LINKS.filter(l=>l.product_id===id).map(l=>l.category_id) : [];
     let images = [...(p.images||[])];
     const body = `
       <div class="field"><label>Name</label><input id="p-name" value="${esc(p.name)}"></div>
-      <div class="grid2">
-        <div class="field"><label>Category</label>
-          <select id="p-cat">${['Lamps','Decor','Collectibles','Desk','Gifts','Home','Made to order'].map(c=>`<option ${p.category===c?'selected':''}>${c}</option>`).join('')}</select>
+      <div class="field"><label>Categories (pick one or more)</label>
+        <div class="grid2" id="p-cats">
+          ${CATS.map(c=>`<label class="chk"><input type="checkbox" value="${c.id}" ${(p._cats||[]).includes(c.id)?'checked':''}> ${esc(c.name)}</label>`).join('') || '<p class="hint">No categories yet. Add them under More → Categories.</p>'}
         </div>
-        <div class="field"><label>Price (₹, blank = on request)</label><input id="p-price" inputmode="decimal" value="${p.price!=null?p.price:''}"></div>
       </div>
+      <div class="field"><label>Price (₹, blank = on request)</label><input id="p-price" inputmode="decimal" value="${p.price!=null?p.price:''}"></div>
       <div class="field"><label>Short line (shown on cards)</label><input id="p-blurb" value="${esc(p.blurb||'')}"></div>
       <div class="field"><label>Description</label><textarea id="p-desc">${esc(p.description||'')}</textarea></div>
       <div class="field"><label>Options (comma separated)</label><input id="p-opts" value="${esc((p.options||[]).join(', '))}"></div>
@@ -255,9 +264,10 @@
       if(!name){ msg.innerHTML='<p class="err">Give it a name.</p>'; return; }
       const slug = (p.slug || name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).slice(0,60);
       const priceRaw = s.querySelector('#p-price').value.trim();
+      const picked = [...s.querySelectorAll('#p-cats input:checked')].map(i=>i.value);
       const payload = {
         name, slug,
-        category: s.querySelector('#p-cat').value,
+        category: (CATS.find(c=>c.id===picked[0])||{}).name || p.category || 'Gifts',
         price: priceRaw===''?null:Number(priceRaw),
         blurb: s.querySelector('#p-blurb').value,
         description: s.querySelector('#p-desc').value,
@@ -269,8 +279,13 @@
         updated_at: new Date().toISOString()
       };
       try{
+        let pid = id;
         if(id) await DG.update('products','id=eq.'+id,payload);
-        else await DG.insert('products',[payload]);
+        else { const made = await DG.insert('products',[payload]); pid = made && made[0] && made[0].id; }
+        if(pid){
+          await DG.remove('product_categories','product_id=eq.'+pid);
+          if(picked.length) await DG.insert('product_categories', picked.map(cid=>({product_id:pid, category_id:cid})));
+        }
         msg.innerHTML='<p class="ok">Saved.</p>';
         setTimeout(()=>{ s.remove(); go('products'); }, 700);
       }catch(err){ msg.innerHTML = '<p class="err">'+esc(err.message)+'</p>'; }
@@ -350,12 +365,98 @@
     view().innerHTML = `
       <h1>More</h1><p class="sub">Everything else you can change without touching code.</p>
       <div class="list">
+        <div class="item" data-go="categories"><div class="name">Categories</div><div class="meta">Create, rename, reorder, hide</div></div>
         <div class="item" data-go="pages"><div class="name">Pages</div><div class="meta">About, contact, FAQ, policies</div></div>
         <div class="item" data-go="settings"><div class="name">Shop settings</div><div class="meta">WhatsApp, address, delivery charge</div></div>
         <div class="item" data-go="reports"><div class="name">Reports</div><div class="meta">Sales by month, unpaid list, CSV</div></div>
         <a class="item" href="index.html" target="_blank" rel="noopener"><div class="name">Open the shop ↗</div><div class="meta">What customers see</div></a>
       </div>`;
     document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+  }
+
+  /* ---------- categories ---------- */
+  async function categories(){
+    view().innerHTML = `<h1>Categories</h1><p class="sub">Loading…</p>`;
+    try{
+      const [cats, links] = await Promise.all([
+        DG.select('categories','select=*&order=sort.asc'),
+        DG.select('product_categories','select=*')
+      ]);
+      const count = id => links.filter(l=>l.category_id===id).length;
+      view().innerHTML = `<h1>Categories</h1><p class="sub">These are the filter chips on the shop page, in this order. A product can sit in more than one.</p>
+        <button class="btn" id="new-cat" style="width:100%;margin-bottom:14px">+ Add a category</button>
+        <div class="list">${cats.map((c,i)=>`
+          <div class="item">
+            <div class="top"><div><div class="name">${esc(c.name)}</div>
+            <div class="meta">${count(c.id)} product(s)${c.active?'':' · hidden'}</div></div>
+            <span class="pill ${c.active?'paid':''}">${c.active?'live':'hidden'}</span></div>
+            <div class="row">
+              <button class="btn ghost small" data-up="${c.id}" ${i===0?'disabled':''}>↑</button>
+              <button class="btn ghost small" data-down="${c.id}" ${i===cats.length-1?'disabled':''}>↓</button>
+              <button class="btn ghost small" data-rename="${c.id}">Rename</button>
+              <button class="btn ghost small" data-toggle="${c.id}">${c.active?'Hide':'Show'}</button>
+              <button class="btn ghost small" data-del="${c.id}">Delete</button>
+            </div>
+          </div>`).join('') || '<p class="sub">No categories yet.</p>'}</div>`;
+
+      const reload = ()=> categories();
+      const byId = id => cats.find(c=>c.id===id);
+
+      $('#new-cat').addEventListener('click', ()=>{
+        const sh = sheet('New category', `
+          <div class="field"><label>Name</label><input id="c-name" placeholder="Lamps, Gifts, Keychains…"></div>
+          <button class="btn" id="c-save" style="width:100%;margin-top:12px">Create</button>
+          <div id="c-msg"></div>`);
+        sh.querySelector('#c-save').addEventListener('click', async ()=>{
+          const name = sh.querySelector('#c-name').value.trim();
+          if(!name) return;
+          const slug = name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+          try{
+            await DG.insert('categories',[{ name, slug, sort:(cats.length?Math.max(...cats.map(c=>c.sort))+1:0) }]);
+            sh.remove(); reload();
+          }catch(e){ sh.querySelector('#c-msg').innerHTML = '<p class="err">'+esc(e.message)+'</p>'; }
+        });
+      });
+
+      view().querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click', async ()=>{
+        const c = byId(b.dataset.up); const i = cats.indexOf(c); if(i<1) return;
+        const prev = cats[i-1];
+        await DG.update('categories','id=eq.'+c.id,{ sort: prev.sort });
+        await DG.update('categories','id=eq.'+prev.id,{ sort: c.sort });
+        reload();
+      }));
+      view().querySelectorAll('[data-down]').forEach(b=>b.addEventListener('click', async ()=>{
+        const c = byId(b.dataset.down); const i = cats.indexOf(c); if(i<0 || i>=cats.length-1) return;
+        const next = cats[i+1];
+        await DG.update('categories','id=eq.'+c.id,{ sort: next.sort });
+        await DG.update('categories','id=eq.'+next.id,{ sort: c.sort });
+        reload();
+      }));
+      view().querySelectorAll('[data-rename]').forEach(b=>b.addEventListener('click', ()=>{
+        const c = byId(b.dataset.rename);
+        const sh = sheet('Rename category', `
+          <div class="field"><label>Name</label><input id="c-name" value="${esc(c.name)}"></div>
+          <button class="btn" id="c-save" style="width:100%;margin-top:12px">Save</button>
+          <div id="c-msg"></div>`);
+        sh.querySelector('#c-save').addEventListener('click', async ()=>{
+          const name = sh.querySelector('#c-name').value.trim(); if(!name) return;
+          try{ await DG.update('categories','id=eq.'+c.id,{ name }); sh.remove(); reload(); }
+          catch(e){ sh.querySelector('#c-msg').innerHTML='<p class="err">'+esc(e.message)+'</p>'; }
+        });
+      }));
+      view().querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click', async ()=>{
+        const c = byId(b.dataset.toggle);
+        await DG.update('categories','id=eq.'+c.id,{ active: !c.active });
+        reload();
+      }));
+      view().querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', async ()=>{
+        const c = byId(b.dataset.del); const n = count(c.id);
+        const msg = n ? `${n} product(s) are in "${c.name}". They stay in the shop but lose this category. Delete it?` : `Delete "${c.name}"?`;
+        if(!confirm(msg)) return;
+        try{ await DG.remove('categories','id=eq.'+c.id); reload(); }
+        catch(e){ alert(e.message); }
+      }));
+    }catch(e){ view().innerHTML = `<h1>Categories</h1><p class="err">${esc(e.message)}</p>`; }
   }
 
   /* ---------- pages ---------- */
