@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 3h10l-.7 6.2a4.4 4.4 0 0 1-8.6 0L7 3Z' fill='none' stroke='%23F0A63E' stroke-width='1.6'/><path d='M12 13.6V20M8.4 20h7.2' stroke='%23F0A63E' stroke-width='1.6'/></svg>">
 </head><body>
 <header class="site-head">
@@ -39,19 +39,19 @@
 </header>
 <main>
 <div class="wrap">
-  <div class="pdp">
+  <div class="pdp" data-product="venom-mask">
     <div class="gallery"><div class="main"><img src="assets/img/01-venom-magnetic-mask.jpg" alt="Venom magnetic mask"></div></div>
     <div>
       <span class="eyebrow">Collectibles</span>
-      <h1 style="margin:12px 0 0">Venom magnetic mask</h1>
-      <div class="price-row"><span class="mono" style="font-size:12px">Price on request</span></div>
-      <p class="desc">Full-detail Venom mask with a magnetic back. Our most asked-about piece.</p>
+      <h1 style="margin:12px 0 0" data-f-name>Venom magnetic mask</h1>
+      <div class="price-row" data-f-price><span class="mono" style="font-size:12px">Price on request</span></div>
+      <p class="desc" data-f-blurb>Full-detail Venom mask with a magnetic back. Our most asked-about piece.</p>
       <div class="opt-group">
         <span class="mono">Options</span>
-        <div class="opt-list" data-opts><button class="opt" aria-pressed="true">Raw print</button><button class="opt" aria-pressed="false">Painted finish</button></div>
+        <div class="opt-list" data-opts data-f-opts><button class="opt" aria-pressed="true">Raw print</button><button class="opt" aria-pressed="false">Painted finish</button></div>
       </div>
       <div class="opt-group"><span class="mono">Made to order · 4–6 days</span></div>
-      <div class="buy-row">
+      <div class="buy-row" data-buy>
         <div class="qty"><button data-q="-">−</button><span data-qty>1</span><button data-q="+">+</button></div>
         <a class="btn" href="https://wa.me/916378160541?text=Hi%203D%20Goblet%2C%20I%20want%20to%20ask%20about%20the%20Venom%20magnetic%20mask%20%E2%80%94%20price%2C%20colours%20and%20delivery." target="_blank" rel="noopener">Enquire on WhatsApp</a>
       </div>
@@ -66,22 +66,22 @@
   </div>
   <section class="sec" style="border-top:1px solid var(--line)">
     <div class="sec-head"><div><span class="eyebrow">More in Collectibles</span></div><a class="link-arrow" href="shop.html?c=Collectibles">See all →</a></div>
-    <div class="grid"><a class="card" href="p-spiderman-mask.html" data-card data-cat="Collectibles">
+    <div class="grid"><a class="card" href="p-spiderman-mask.html" data-card data-slug="spiderman-mask" data-cat="Collectibles">
   <div class="ph"><img src="assets/img/02-spiderman-mask.jpg" alt="Spider-Man mask" loading="lazy"></div>
   <div class="cat">Collectibles</div>
   <h3>Spider-Man mask</h3>
   <div class="price"><span class="ask">Price on request</span></div>
-</a><a class="card" href="p-ironman-bust.html" data-card data-cat="Collectibles">
+</a><a class="card" href="p-ironman-bust.html" data-card data-slug="ironman-bust" data-cat="Collectibles">
   <div class="ph"><img src="assets/img/03-ironman-bust.jpg" alt="Iron Man bust" loading="lazy"></div>
   <div class="cat">Collectibles</div>
   <h3>Iron Man bust</h3>
   <div class="price"><span class="ask">Price on request</span></div>
-</a><a class="card" href="p-doom-mask.html" data-card data-cat="Collectibles">
+</a><a class="card" href="p-doom-mask.html" data-card data-slug="doom-mask" data-cat="Collectibles">
   <div class="ph"><img src="assets/img/04-doctor-doom-mask.jpg" alt="Doctor Doom mask" loading="lazy"></div>
   <div class="cat">Collectibles</div>
   <h3>Doctor Doom mask</h3>
   <div class="price"><span class="ask">Price on request</span></div>
-</a><a class="card" href="p-groot-figures.html" data-card data-cat="Collectibles">
+</a><a class="card" href="p-groot-figures.html" data-card data-slug="groot-figures" data-cat="Collectibles">
   <div class="ph"><img src="assets/img/35-groot-figures.jpg" alt="Groot figures" loading="lazy"></div>
   <div class="cat">Collectibles</div>
   <h3>Groot figures</h3>
@@ -100,7 +100,7 @@
         <a href="shop.html?c=Lamps">Lamps</a><a href="shop.html?c=Decor">Decor</a><a href="shop.html?c=Collectibles">Collectibles</a><a href="shop.html?c=Gifts">Gifts</a><a href="shop.html?c=Made%20to%20order">Made to order</a>
       </div>
       <div><h4>Studio</h4>
-        <a href="about.html">About</a><a href="custom.html">Custom orders</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a>
+        <a href="about.html">About</a><a href="custom.html">Custom orders</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="admin.html" style="opacity:.55">Admin</a>
       </div>
       <div><h4>Policies</h4>
         <a href="terms.html">Terms &amp; conditions</a><a href="privacy.html">Privacy policy</a><a href="returns.html">Returns &amp; refunds</a><a href="shipping.html">Shipping &amp; delivery</a>
@@ -113,6 +113,8 @@
   </div>
 </footer>
 <div class="toast" data-toast></div>
-<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>

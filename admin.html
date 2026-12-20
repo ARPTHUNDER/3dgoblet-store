@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — 3D Goblet</title>
+<meta name="theme-color" content="#12100E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/admin.css?v=4">
+</head>
+<body class="adm">
+
+<div id="login" class="login-wrap" hidden>
+  <div class="login-card">
+    <div class="brand" style="margin-bottom:22px"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 3h10l-.7 6.2a4.4 4.4 0 0 1-8.6 0L7 3Z"/><path d="M12 13.6V20"/><path d="M8.4 20h7.2"/></svg><span>3D GOBLET</span></div>
+    <h1 style="font-size:26px;margin-bottom:6px">Admin sign in</h1>
+    <p class="muted" style="margin-bottom:20px;font-size:14px">One account. No public sign-up.</p>
+    <form id="login-form" class="form">
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit" id="login-btn">Sign in</button>
+      <div class="form-msg" id="login-msg"></div>
+    </form>
+    <p class="muted" style="font-size:12px;margin-top:18px">If you are locked out, the password can be reset from the Supabase dashboard.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="adm-head">
+    <div class="adm-head-in">
+      <div class="brand"><span class="dot"></span><span>3D GOBLET · ADMIN</span></div>
+      <button class="btn ghost small" id="signout">Sign out</button>
+    </div>
+  </header>
+
+  <main class="adm-main" id="view"></main>
+
+  <nav class="tabbar">
+    <button data-tab="home" class="on">Home</button>
+    <button data-tab="orders">Orders</button>
+    <button data-tab="products">Products</button>
+    <button data-tab="enquiries">Enquiries</button>
+    <button data-tab="more">More</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/admin.js?v=4"></script>
+</body>
+</html>
