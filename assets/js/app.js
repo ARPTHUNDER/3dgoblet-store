@@ -165,7 +165,7 @@
       const p = list.find(x=>x.id===id)||{};
       const cart = read();
       const found = cart.find(i=>i.id===id && i.opt===opt);
-      if(found) found.qty += qty;
+      if(found){ found.qty += qty; found.name = found.name || p.name; found.price = found.price!=null ? found.price : p.price; found.uuid = found.uuid || p.uuid || null; }
       else cart.push({id, uuid:p.uuid||null, name:p.name, price:p.price, img:p.img, opt, qty});
       write(cart); toast('Added to cart');
     };
@@ -216,11 +216,13 @@
   if(coForm){
     const render = async ()=>{
       const cart = read();
+      const list = await catalog();
+      const priceOf = it => { if(it.price!=null) return it.price; const p = list.find(x=>x.id===it.id); return p && p.price ? p.price : 0; };
       const box = document.querySelector('[data-checkout-lines]');
       let total = 0;
       if(box){
         box.innerHTML = cart.length ? cart.map(it=>{
-          const price = it.price!=null?it.price:0;
+          const price = priceOf(it);
           total += price*it.qty;
           return `<div class="row"><span>${esc(it.name)}${it.opt?' · '+esc(it.opt):''} × ${it.qty}</span><span>${money(price*it.qty)}</span></div>`;
         }).join('') : '<div class="row"><span>Cart is empty</span><span></span></div>';
@@ -236,7 +238,9 @@
       const f = new FormData(coForm);
       const btn = coForm.querySelector('button[type=submit]');
       if(btn){ btn.disabled = true; btn.textContent = 'Placing order…'; }
-      const items = cart.map(it=>({ product_id: it.uuid||null, name: it.name||it.id, option: it.opt||null, qty: it.qty, price: it.price||0 }));
+      const list2 = await catalog();
+      const resolve = it => { if(it.price!=null) return it.price; const p = list2.find(x=>x.id===it.id); return (p && p.price) ? p.price : 0; };
+      const items = cart.map(it=>{ const p = list2.find(x=>x.id===it.id)||{}; return { product_id: it.uuid||p.uuid||null, name: it.name||p.name||it.id, option: it.opt||null, qty: it.qty, price: resolve(it) }; });
       const subtotal = items.reduce((s,i)=>s + (i.price||0)*i.qty, 0);
       let ref = null, err = null;
       if(window.DG){
