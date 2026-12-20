@@ -1,0 +1,518 @@
+[
+ {
+  "id": "lumiere-spiral-lamp",
+  "name": "Lumière spiral lamp",
+  "cat": "Lamps",
+  "img": "11-lumiere-spiral-lamp.jpg",
+  "price": null,
+  "blurb": "A warm spiral of printed light for a bedside table or a quiet corner. Part of the Lumière collection.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Warm white",
+   "Amber"
+  ],
+  "tall": true
+ },
+ {
+  "id": "frog-lamp",
+  "name": "Frog colour-changing lamp",
+  "cat": "Lamps",
+  "img": "08-frog-lamp.jpg",
+  "price": null,
+  "blurb": "A little frog with a colour-changing glow — warm for evenings, colour for everything else.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Colour-changing",
+   "Warm white"
+  ]
+ },
+ {
+  "id": "acorn-lamp",
+  "name": "Acorn lamp",
+  "cat": "Lamps",
+  "img": "09-acorn-lamp.jpg",
+  "price": null,
+  "blurb": "The cozy desk buddy. A small acorn that lights up a corner without taking it over.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Warm white",
+   "Amber"
+  ]
+ },
+ {
+  "id": "pinecone-lamp",
+  "name": "Pinecone lamp",
+  "cat": "Lamps",
+  "img": "10-pinecone-lamp-bloom.jpg",
+  "price": null,
+  "blurb": "Layered petals printed in one piece, so the light comes through the seams. Our BLOOM shape.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Warm white",
+   "Amber"
+  ],
+  "tall": true
+ },
+ {
+  "id": "festive-lamp",
+  "name": "Festive gift lamp",
+  "cat": "Lamps",
+  "img": "40-christmas-gift-lamps.jpg",
+  "price": 600,
+  "blurb": "Our Christmas and New Year gift lamp. One for ₹600, two for ₹1,000.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Warm white",
+   "Amber"
+  ]
+ },
+ {
+  "id": "lotus-tea-light",
+  "name": "Lotus & lily tea light holder",
+  "cat": "Decor",
+  "img": "13-lotus-tea-light.jpg",
+  "price": null,
+  "blurb": "Lily printed in silk PLA for a satin finish, paired with a lotus. For a Diwali corner or a pooja room.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Ivory",
+   "Gold",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "rose-tea-light",
+  "name": "Rose tea light holder",
+  "cat": "Decor",
+  "img": "14-rose-tea-light.jpg",
+  "price": null,
+  "blurb": "A rose that holds a candle. Looks like a flower, works like a holder.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Ivory",
+   "Blush",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "elephant-tea-light",
+  "name": "Elephant tea light holder",
+  "cat": "Decor",
+  "img": "15-elephant-tea-light.jpg",
+  "price": null,
+  "blurb": "A small elephant for the festive shelf. Printed solid, finished by hand.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Ivory",
+   "Gold",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "shubh-wall-decor",
+  "name": "Shubh wall decor",
+  "cat": "Decor",
+  "img": "16-shubh-wall-decor.jpg",
+  "price": null,
+  "blurb": "“Shubh” in gold detailing with mirror work, made for a Diwali wall.",
+  "made": "Made to order · 3–4 days",
+  "opts": [
+   "Orange & gold",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "floating-lotus",
+  "name": "Floating lotus set",
+  "cat": "Decor",
+  "img": "17-floating-lotus.jpg",
+  "price": null,
+  "blurb": "Lotus that sits in a water bowl. Two shapes: plain, or with leaves.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "With leaves",
+   "Plain"
+  ]
+ },
+ {
+  "id": "lotus-sun-catcher",
+  "name": "Lotus moon sun catcher",
+  "cat": "Decor",
+  "img": "18-lotus-moon-sun-catcher.jpg",
+  "price": null,
+  "blurb": "Hangs in a window and throws colour when the light hits it.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Black",
+   "Ivory"
+  ]
+ },
+ {
+  "id": "mushroom-jars",
+  "name": "Mushroom jar set",
+  "cat": "Decor",
+  "img": "19-mushroom-jar-set.jpg",
+  "price": null,
+  "blurb": "A printed mushroom cap on a lidded jar. Sold as a set of two.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Red & cream",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "wall-vase",
+  "name": "Wall vase",
+  "cat": "Decor",
+  "img": "20-wall-vase.jpg",
+  "price": null,
+  "blurb": "Light, textured and wall-mounted. For dried flowers and small stems.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Brown",
+   "Blue",
+   "Yellow"
+  ]
+ },
+ {
+  "id": "swan-planter",
+  "name": "Swan planter & coasters",
+  "cat": "Decor",
+  "img": "38-swan-planter-coasters.jpg",
+  "price": null,
+  "blurb": "A swan planter with a matching coaster set. Useful things, printed well.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Ivory",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "venom-mask",
+  "name": "Venom magnetic mask",
+  "cat": "Collectibles",
+  "img": "01-venom-magnetic-mask.jpg",
+  "price": null,
+  "blurb": "Full-detail Venom mask with a magnetic back. Our most asked-about piece.",
+  "made": "Made to order · 4–6 days",
+  "opts": [
+   "Raw print",
+   "Painted finish"
+  ],
+  "tall": true
+ },
+ {
+  "id": "spiderman-mask",
+  "name": "Spider-Man mask",
+  "cat": "Collectibles",
+  "img": "02-spiderman-mask.jpg",
+  "price": null,
+  "blurb": "Web detail printed into the shell, magnetic back, wearable.",
+  "made": "Made to order · 4–6 days",
+  "opts": [
+   "Red",
+   "Painted finish"
+  ],
+  "tall": true
+ },
+ {
+  "id": "ironman-bust",
+  "name": "Iron Man bust",
+  "cat": "Collectibles",
+  "img": "03-ironman-bust.jpg",
+  "price": null,
+  "blurb": "A large printed bust, sanded and painted. Sits on a shelf, looks heavier than it is.",
+  "made": "Made to order · 5–7 days",
+  "opts": [
+   "Painted",
+   "Raw print"
+  ]
+ },
+ {
+  "id": "doom-mask",
+  "name": "Doctor Doom mask",
+  "cat": "Collectibles",
+  "img": "04-doctor-doom-mask.jpg",
+  "price": null,
+  "blurb": "Our biggest print yet. Printed in sections, joined and finished by hand.",
+  "made": "Made to order · 6–8 days",
+  "opts": [
+   "Painted",
+   "Raw print"
+  ]
+ },
+ {
+  "id": "groot-figures",
+  "name": "Groot figures",
+  "cat": "Collectibles",
+  "img": "35-groot-figures.jpg",
+  "price": null,
+  "blurb": "Hand-painted Groot figures, in two sizes. Painted by family, checked by the toddler.",
+  "made": "Made to order · 3–5 days",
+  "opts": [
+   "Small",
+   "Large"
+  ]
+ },
+ {
+  "id": "marvel-magnets",
+  "name": "Marvel fridge magnets",
+  "cat": "Collectibles",
+  "img": "34-marvel-fridge-magnets.jpg",
+  "price": null,
+  "blurb": "A set of printed fridge magnets. Pick your characters.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Set of 4",
+   "Set of 8"
+  ]
+ },
+ {
+  "id": "football-club-decor",
+  "name": "Football club decor",
+  "cat": "Collectibles",
+  "img": "33-football-club-decor.jpg",
+  "price": null,
+  "blurb": "A club-colour piece with a movable leg. Made in your team’s colours.",
+  "made": "Made to order · 3–5 days",
+  "opts": [
+   "Your club colours"
+  ]
+ },
+ {
+  "id": "batman-headphone-stand",
+  "name": "Batman headphone stand",
+  "cat": "Desk",
+  "img": "05-batman-headphone-stand.jpg",
+  "price": null,
+  "blurb": "A headphone stand that looks like it belongs on a shelf, not under a desk.",
+  "made": "Made to order · 3–5 days",
+  "opts": [
+   "Matte black"
+  ]
+ },
+ {
+  "id": "spiderman-headphone-stand",
+  "name": "Spider-Man headphone stand",
+  "cat": "Desk",
+  "img": "06-spiderman-headphone-stand.jpg",
+  "price": null,
+  "blurb": "Spider-Man holding your headphones. Detailed, stable, and a bit of a flex.",
+  "made": "Made to order · 3–5 days",
+  "opts": [
+   "Painted",
+   "Raw print"
+  ]
+ },
+ {
+  "id": "controller-throne",
+  "name": "Controller throne",
+  "cat": "Desk",
+  "img": "07-ps5-controller-throne.jpg",
+  "price": null,
+  "blurb": "The Dark Lord throne, sized for a PS5 controller. Your setup’s centrepiece.",
+  "made": "Made to order · 4–6 days",
+  "opts": [
+   "Charcoal",
+   "Painted"
+  ]
+ },
+ {
+  "id": "magsafe-stand",
+  "name": "MagSafe phone stand",
+  "cat": "Desk",
+  "img": "36-magsafe-phone-stand.jpg",
+  "price": null,
+  "blurb": "A printed stand that holds a MagSafe puck at a usable angle.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Black",
+   "Ivory"
+  ]
+ },
+ {
+  "id": "gopro-case",
+  "name": "GoPro case",
+  "cat": "Desk",
+  "img": "37-gopro-case.jpg",
+  "price": null,
+  "blurb": "A printed shell for a GoPro Hero 8. Looks like a hockey puck, protects like a case.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Black"
+  ]
+ },
+ {
+  "id": "waffle-clicker",
+  "name": "Waffle clicker",
+  "cat": "Gifts",
+  "img": "21-waffle-clicker.jpg",
+  "price": null,
+  "blurb": "A mini waffle that clicks. Fidget, keychain, tiny gift.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Butter",
+   "Chocolate",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "piggy-keychain",
+  "name": "Piggy keychain",
+  "cat": "Gifts",
+  "img": "22-piggy-keychain.jpg",
+  "price": null,
+  "blurb": "An articulated pig that wiggles when you hold it. Absurd, and very popular.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Pink",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "bts-keychain",
+  "name": "BTS keychain",
+  "cat": "Gifts",
+  "img": "23-bts-keychain.jpg",
+  "price": null,
+  "blurb": "Printed keychains for ARMYs. Pick a character or the full set.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Single",
+   "Set of 7"
+  ]
+ },
+ {
+  "id": "instax-photo-holder",
+  "name": "Instax photo holder",
+  "cat": "Gifts",
+  "img": "24-instax-photo-holder.jpg",
+  "price": null,
+  "blurb": "A printed frame for an Instax print, with a magnet back for the fridge.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Ivory",
+   "Black"
+  ]
+ },
+ {
+  "id": "lipbalm-holder",
+  "name": "Lip balm holder keychain",
+  "cat": "Gifts",
+  "img": "25-lipbalm-holder.jpg",
+  "price": null,
+  "blurb": "A keychain that holds a lip balm so it stops living at the bottom of a bag.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Pastel mix",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "thankyou-gift-planters",
+  "name": "Thank you gift planters",
+  "cat": "Gifts",
+  "img": "39-thankyou-gift-planters-poster.jpg",
+  "price": null,
+  "blurb": "Mini planters for wedding guests, clients and teams. Bulk orders welcome.",
+  "made": "Made to order · 4–6 days",
+  "opts": [
+   "Set of 10",
+   "Set of 25",
+   "Set of 50"
+  ]
+ },
+ {
+  "id": "rolltop-organizer",
+  "name": "Roll-top cosmetic organizer",
+  "cat": "Home",
+  "img": "26-rolltop-cosmetic-organizer.jpg",
+  "price": null,
+  "blurb": "A tambour door that rolls open and closed. Printed on a Bambu Lab A1.",
+  "made": "Made to order · 3–4 days",
+  "opts": [
+   "Blush",
+   "Ivory",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "wibble-trays",
+  "name": "Wibble storage trays",
+  "cat": "Home",
+  "img": "27-wibble-storage-trays.jpg",
+  "price": null,
+  "blurb": "Pastel stacking trays for a vanity, desk or bedside table.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "Pastel set",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "toothbrush-stand",
+  "name": "Electric toothbrush stand",
+  "cat": "Home",
+  "img": "28-toothbrush-stand.jpg",
+  "price": null,
+  "blurb": "Three pieces: a ribbed base that hides the charger, a bristle guard, and a tidy counter.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "White",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "organizer-basket",
+  "name": "Woven organizer basket",
+  "cat": "Home",
+  "img": "29-organizer-basket.jpg",
+  "price": null,
+  "blurb": "A printed woven basket with a handle. For desks, study tables and shelves.",
+  "made": "Made to order · 3–4 days",
+  "opts": [
+   "Blue",
+   "Ivory",
+   "Custom colour"
+  ]
+ },
+ {
+  "id": "pirate-ship",
+  "name": "Pirate ship",
+  "cat": "Made to order",
+  "img": "30-pirate-ship.jpg",
+  "price": null,
+  "blurb": "A full ship, printed in sections and assembled. The piece people ask about first.",
+  "made": "Made to order · 7–10 days",
+  "opts": [
+   "Natural",
+   "Painted"
+  ]
+ },
+ {
+  "id": "ghost-hairpin",
+  "name": "Ghost hair pin",
+  "cat": "Made to order",
+  "img": "31-ghost-hairpin.jpg",
+  "price": null,
+  "blurb": "A small ghost for a bun or a ponytail. Light enough to forget you have it on.",
+  "made": "Made to order · 2–3 days",
+  "opts": [
+   "White",
+   "Glow in the dark"
+  ]
+ },
+ {
+  "id": "custom-pet-model",
+  "name": "Custom pet model",
+  "cat": "Made to order",
+  "img": "32-custom-pet-model.jpg",
+  "price": null,
+  "blurb": "Send photos of your pet and we model, print and paint them. Our favourite kind of commission.",
+  "made": "Made to order · 7–10 days",
+  "opts": [
+   "Single pet",
+   "Two pets"
+  ]
+ }
+]

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom orders — 3D Goblet</title>
+<meta name="description" content="Send an idea, a sketch or a photo. We model it, print it and ship it.">
+<meta property="og:title" content="Custom orders — 3D Goblet">
+<meta property="og:description" content="Send an idea, a sketch or a photo. We model it, print it and ship it.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#12100E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 3h10l-.7 6.2a4.4 4.4 0 0 1-8.6 0L7 3Z' fill='none' stroke='%23F0A63E' stroke-width='1.6'/><path d='M12 13.6V20M8.4 20h7.2' stroke='%23F0A63E' stroke-width='1.6'/></svg>">
+</head><body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M7 3h10l-.7 6.2a4.4 4.4 0 0 1-8.6 0L7 3Z"/><path d="M12 13.6V20"/><path d="M8.4 20h7.2"/></svg><span>3D GOBLET</span></a>
+    <nav class="nav">
+      <a href="shop.html">Shop</a>
+      <a href="shop.html?c=Lamps">Lamps</a>
+      <a href="shop.html?c=Decor">Decor</a>
+      <a href="shop.html?c=Gifts">Gifts</a>
+      <a href="custom.html" aria-current="page">Custom</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="head-act">
+      <a class="cart-link" href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+      <button class="menu-btn" aria-label="Menu" aria-expanded="false" data-menu-btn><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mobile-nav" data-mobile-nav>
+    <a href="shop.html">Shop</a><a href="shop.html?c=Lamps">Lamps</a><a href="shop.html?c=Decor">Decor</a><a href="shop.html?c=Gifts">Gifts</a><a href="custom.html">Custom</a><a href="about.html">About</a>
+    <a href="cart.html">Cart</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="cart-wrap">
+    <div>
+      <span class="eyebrow">Custom orders</span>
+      <h1 style="font-size:clamp(28px,4.6vw,46px);margin:12px 0 14px">Tell us what you want made</h1>
+      <p style="max-width:60ch;color:rgba(245,238,226,.76)">A gift with a name on it, a part you cannot find, a piece you saw in a reel. Describe it, add a reference photo if you have one, and you will get a quote with a timeline.</p>
+      <form class="form" data-custom style="margin-top:26px">
+        <div class="field"><label for="req">What do you want made?</label><textarea id="req" name="requirement" required placeholder="Describe the piece: what it is, where it will be used, how big it should be."></textarea></div>
+        <div class="opt-group">
+          <span class="mono">Do you have a 3D model?</span>
+          <div class="radio-row">
+            <label class="radio"><input type="radio" name="model" value="Needs modelling" checked><span><b>No — design it for me</b><small>We model it from your description or reference photo.</small></span></label>
+            <label class="radio"><input type="radio" name="model" value="Has file"><span><b>Yes — I have a file</b><small>Send an STL or 3MF and we print it.</small></span></label>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="size">Size</label><input id="size" name="size" placeholder="e.g. 15 cm tall, or palm-sized"></div>
+          <div class="field"><label for="qty">Quantity</label><input id="qty" name="quantity" inputmode="numeric" placeholder="1"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="mat">Material / finish</label><select id="mat" name="material"><option>Not sure — suggest one</option><option>PLA — matte</option><option>Silk PLA — satin finish</option><option>Painted finish</option><option>Glow in the dark</option></select></div>
+          <div class="field"><label for="col">Colour</label><input id="col" name="colour" placeholder="Black, ivory, gold, team colours…"></div>
+        </div>
+        <div class="field"><label for="ref">Reference photo</label><input id="ref" name="ref" type="file" accept="image/*" multiple><span class="note" style="margin:0">Attach up to 5 photos, or send them on WhatsApp after submitting.</span></div>
+        <div class="two">
+          <div class="field"><label for="cn">Your name</label><input id="cn" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="cp">Phone / WhatsApp</label><input id="cp" name="phone" required inputmode="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="ce">Email</label><input id="ce" name="email" type="email" autocomplete="email"></div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <div class="form-msg" data-msg></div>
+      </form>
+    </div>
+    <aside class="summary">
+      <div class="mono" style="margin-bottom:12px">What happens next</div>
+      <div class="row"><span>01</span><span>We read it and reply with questions</span></div>
+      <div class="row"><span>02</span><span>You get a quote and a timeline</span></div>
+      <div class="row"><span>03</span><span>Once approved, it goes into the print queue</span></div>
+      <p class="note">Most custom pieces are quoted within a day. Modelling from scratch is charged separately and told upfront.</p>
+    </aside>
+  </div>
+</div>
+</main><footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" style="margin-bottom:12px"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M7 3h10l-.7 6.2a4.4 4.4 0 0 1-8.6 0L7 3Z"/><path d="M12 13.6V20"/><path d="M8.4 20h7.2"/></svg><span>3D GOBLET</span></a>
+        <p>Custom 3D printing studio in Raipur. Gifts, decor and collectibles, printed to order and shipped across India.</p>
+      </div>
+      <div><h4>Shop</h4>
+        <a href="shop.html?c=Lamps">Lamps</a><a href="shop.html?c=Decor">Decor</a><a href="shop.html?c=Collectibles">Collectibles</a><a href="shop.html?c=Gifts">Gifts</a><a href="shop.html?c=Made%20to%20order">Made to order</a>
+      </div>
+      <div><h4>Studio</h4>
+        <a href="about.html">About</a><a href="custom.html">Custom orders</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a>
+      </div>
+      <div><h4>Policies</h4>
+        <a href="terms.html">Terms &amp; conditions</a><a href="privacy.html">Privacy policy</a><a href="returns.html">Returns &amp; refunds</a><a href="shipping.html">Shipping &amp; delivery</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 3D Goblet. All rights reserved.</span>
+      <span>Raipur, Chhattisgarh · Pan-India shipping</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" data-toast></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
